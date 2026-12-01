@@ -1,0 +1,17 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Админ</title>
+<style>*{box-sizing:border-box;border-radius:0}body{margin:0;background:#09090b;color:#ececec;font:300 16px system-ui;padding:20px;max-width:560px;margin:auto}
+h1{font-weight:200;font-size:30px}h1 b{color:#d4ff3a;font-weight:300}label{display:block;font:400 11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#7b7b86;margin:18px 0 6px}
+input,select,button,textarea{width:100%;background:none;border:1px solid #2b2b33;color:#ececec;font:400 15px ui-monospace,monospace;padding:13px}
+button{border-color:#d4ff3a;color:#000;background:#d4ff3a;margin-top:20px;text-transform:uppercase;letter-spacing:.1em;font-size:13px;cursor:pointer}
+.k{display:flex;border:1px solid #2b2b33;margin-top:8px}.k span{flex:1;padding:12px;font:400 13px ui-monospace,monospace;word-break:break-all;color:#d4ff3a}.k button{width:90px;margin:0;border:0;border-left:1px solid #2b2b33;background:none;color:#ececec;font-size:11px}
+#m{color:#ff4d4d;font:400 13px ui-monospace,monospace;margin-top:12px}</style></head><body>
+<h1>УЧЕБНИК<b>/AI</b> · ключи</h1>
+<label>Пароль администратора</label><input type="password" id="pw" autocomplete="off">
+<label>Срок тарифа</label><select id="d"><option value="1">1 день</option><option value="3">3 дня</option><option value="5" selected>5 дней</option><option value="7">7 дней</option><option value="14">14 дней</option><option value="30">30 дней</option><option value="90">90 дней</option><option value="0">Навсегда</option></select>
+<label>Сколько ключей</label><input type="number" id="n" value="1" min="1" max="50">
+<button id="g">Создать</button><div id="m"></div><div id="o"></div><button id="all" style="display:none;background:none;color:#ececec;border-color:#2b2b33">Копировать все</button>
+<script>
+const $=s=>document.querySelector(s);let ks=[];
+$('#g').onclick=async()=>{$('#m').textContent='';try{const r=await fetch('/api/admin/gen',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pw:$('#pw').value,days:+$('#d').value,count:+$('#n').value})});const d=await r.json();if(!r.ok)throw d;ks=d.keys;$('#o').innerHTML='';ks.forEach(k=>{const e=document.createElement('div');e.className='k';e.innerHTML='<span>'+k+'</span><button>Копировать</button>';e.querySelector('button').onclick=()=>navigator.clipboard.writeText(k);$('#o').append(e)});$('#all').style.display='block'}catch(e){$('#m').textContent=e.error||'Ошибка'}};
+$('#all').onclick=()=>navigator.clipboard.writeText(ks.join('\n'));
+</script></body></html>
