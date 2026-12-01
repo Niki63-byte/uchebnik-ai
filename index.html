@@ -119,13 +119,19 @@ async function solve(){
  if(busy)return;busy=true;upd();$('#err').hidden=true;$('#out').hidden=true;
  const S=['Читаю фото','Ищу правила в учебнике','Решаю по шагам','Проверяю ответ'];let i=0;
  $('#st').hidden=false;$('#stt').textContent=S[0];$('#prev').classList.add('scan');
- timer=setInterval(()=>$('#stt').textContent=S[Math.min(++i,3)],7000);
- const ac=new AbortController(),to=setTimeout(()=>ac.abort(),120000);
+ const ac=new AbortController(),to=setTimeout(()=>ac.abort(),300000);
  try{if(!localStorage.tok)await session();
   const r=await fetch('/api/solve',{method:'POST',headers:H,signal:ac.signal,body:JSON.stringify({uid,tok:localStorage.tok||'',book,images:imgs.map(u=>({data:u.split(',')[1]}))})});
   let d;try{d=await r.json()}catch{throw new Error(OVER)}
   if(!r.ok){const e=new Error(d.error||OVER);e.srv=r.status;throw e}
-  $('#tk').textContent=d.tasks||'';$('#ans').innerHTML=md(d.answer);$('#out').hidden=false;
+  let fails=0,res;
+  while(true){await new Promise(r=>setTimeout(r,2000));
+   try{const q=await fetch('/api/job?id='+d.job,{signal:ac.signal});const j=await q.json();fails=0;
+    if(j.stage)$('#stt').textContent=j.stage;
+    if(j.st==='ok'){res=j;break}
+    if(j.st==='err'||j.st==='none'){const e=new Error(j.st==='err'?j.error:OVER);e.srv=j.code||503;throw e}}
+   catch(e){if(e.srv||e.name==='AbortError')throw e;if(++fails>6)throw e}}
+  d=res;$('#tk').textContent=d.tasks||'';$('#ans').innerHTML=md(d.answer);$('#out').hidden=false;
   window.renderMathInElement&&renderMathInElement($('#ans'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
   $('#out').scrollIntoView({behavior:'smooth'})}
  catch(e){showErr(e.srv?e.message:OVER);if(e.srv===402||e.srv===401){session();$('#accH').scrollIntoView({behavior:'smooth'})}}

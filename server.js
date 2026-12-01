@@ -7,26 +7,31 @@ const BOOKS={algebra:'Алгебра 11 класс (Арефьева)',geom:'Г�
 const chunks={};
 for(const id in BOOKS){try{const t=fs.readFileSync(path.join(__dirname,id+'.txt'),'utf8');chunks[id]=t.match(/[\s\S]{1,1800}(\n|$)/g)||[]}catch{chunks[id]=[]}}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function gem1(parts,json){
-  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),55000);
+let think=true;
+async function gem1(parts,json,ms){
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);
   try{
-    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,{method:'POST',signal:ac.signal,headers:{'content-type':'application/json','x-goog-api-key':KEY},body:JSON.stringify({contents:[{parts}],generationConfig:json?{responseMimeType:'application/json'}:{}})});
+    const gc={};if(json)gc.responseMimeType='application/json';if(think)gc.thinkingConfig={thinkingLevel:'low'};
+    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,{method:'POST',signal:ac.signal,headers:{'content-type':'application/json','x-goog-api-key':KEY},body:JSON.stringify({contents:[{parts}],generationConfig:gc})});
     const d=await r.json().catch(()=>({}));
-    if(!r.ok){const e=new Error(d.error?.message||'HTTP '+r.status);e.status=r.status;throw e}
+    if(!r.ok){
+      if(r.status===400&&think&&/think/i.test(d.error?.message||'')){think=false;const e=new Error('retry without thinking');e.status=503;throw e}
+      const e=new Error(d.error?.message||'HTTP '+r.status);e.status=r.status;throw e}
     const txt=(d.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');
     if(!txt)throw new Error('empty response');
     return txt;
   }finally{clearTimeout(t)}
 }
-async function gem(parts,json){
+async function gem(parts,json,deadline){
   let err;
-  for(let i=0;i<4;i++){
-    try{return await gem1(parts,json)}catch(e){
+  for(let i=0;i<3;i++){
+    const left=deadline-Date.now();if(left<8000)break;
+    try{return await gem1(parts,json,Math.min(45000,left))}catch(e){
       err=e;const retry=[429,500,502,503,504].includes(e.status)||/demand|overload|unavailable|try again|aborted|fetch failed|empty/i.test(e.message);
-      console.error('gemini attempt',i+1,e.message);if(!retry)break;await sleep(2000*(i+1));
+      console.error('gemini attempt',i+1,e.message);if(!retry)break;await sleep(1500*(i+1));
     }
   }
-  throw err;
+  throw err||new Error('timeout');
 }
 function friendly(e){
   if(e instanceof AppErr)return[e.message,e.code];
@@ -72,15 +77,23 @@ function pick(book,kw){
   const k=(kw||[]).map(s=>String(s).toLowerCase()).filter(s=>s.length>2);
   return(chunks[book]||[]).map(c=>{const l=c.toLowerCase();return{c,s:k.reduce((a,w)=>a+(l.split(w).length-1),0)}}).sort((a,b)=>b.s-a.s).slice(0,4).filter(x=>x.s>0).map(x=>x.c).join('\n---\n');
 }
-async function solve(b){
+async function solve(b,stage){
+  const dl=Date.now()+150000;
   const img=(b.images||[]).slice(0,6).map(i=>({inlineData:{mimeType:'image/jpeg',data:String(i.data)}}));
   if(!img.length)throw new AppErr('Добавьте фото задания',400);
-  const s1=await gem([...img,{text:'Перепиши все задания с фото дословно (формулы в LaTeX). Верни JSON {"tasks":"текст","keywords":["5-10 ключевых терминов/тем на русском для поиска в учебнике"]}'}],true);
+  stage('Читаю фото');
+  const s1=await gem([...img,{text:'Перепиши все задания с фото дословно (формулы в LaTeX). Верни JSON {"tasks":"текст","keywords":["5-10 ключевых терминов/тем на русском для поиска в учебнике"]}'}],true,dl);
   let j;try{j=JSON.parse(s1)}catch{j={tasks:s1,keywords:[]}}
+  stage('Ищу правила в учебнике');
   const ctx=pick(b.book,j.keywords);
   const prompt=`Ты школьный репетитор. Учебник: «${BOOKS[b.book]}» (Беларусь).\nЗадания:\n${j.tasks}\n\nФрагменты учебника:\n${ctx||'(не найдено)'}\n\nРеши каждое задание подробно по шагам. Перед решением кратко назови правило/формулу/теорему из учебника, которую применяешь (если есть во фрагментах — используй их формулировки). Формулы пиши в LaTeX: $...$ и $$...$$. В конце — ответ. Отвечай на русском.`;
-  return{tasks:String(j.tasks||''),answer:await gem([{text:prompt}])};
+  stage('Решаю по шагам');
+  return{tasks:String(j.tasks||''),answer:await gem([{text:prompt}],false,dl)};
 }
+const jobs={};
+function newJob(fn){const id=crypto.randomBytes(8).toString('hex');const j=jobs[id]={st:'run',stage:'Читаю фото'};
+  fn(x=>{j.stage=x}).then(r=>{j.st='ok';j.r=r},e=>{const[m,c]=friendly(e);j.st='err';j.m=m;j.c=c});
+  setTimeout(()=>{delete jobs[id]},6e5);return id}
 const send=(res,code,obj)=>{res.statusCode=code;res.setHeader('content-type','application/json');res.end(JSON.stringify(obj))};
 http.createServer(async(req,res)=>{
   try{
@@ -91,12 +104,13 @@ http.createServer(async(req,res)=>{
     if(req.method==='POST'&&url.pathname==='/api/redeem'){rate(req,15);const b=await body();if(!b.uid)throw new AppErr('Неверный запрос',400);return send(res,200,redeem(String(b.uid).slice(0,64),b.tok,b.key))}
     if(req.method==='POST'&&url.pathname==='/api/admin/gen'){rate(req,15);const b=await body();if(!ADMIN||!seq(b.pw||'',ADMIN))throw new AppErr('Неверный пароль',403);const d=Math.max(0,Math.min(3650,parseInt(b.days)||0)),c=Math.max(1,Math.min(50,parseInt(b.count)||1));return send(res,200,{keys:Array.from({length:c},()=>genKey(d))})}
     if(url.pathname==='/admin'){res.setHeader('content-type','text/html;charset=utf-8');res.setHeader('cache-control','no-store');return res.end(fs.readFileSync(path.join(__dirname,'admin.html')))}
+    if(req.method==='GET'&&url.pathname==='/api/job'){const j=jobs[url.searchParams.get('id')];if(!j)return send(res,200,{st:'none'});if(j.st==='ok')return send(res,200,{st:'ok',...j.r});if(j.st==='err')return send(res,200,{st:'err',error:j.m,code:j.c});return send(res,200,{st:'run',stage:j.stage})}
     if(req.method==='POST'&&url.pathname==='/api/solve'){
       const b=await body();
       if(!BOOKS[b.book]||!b.uid)throw new AppErr('Выберите учебник',400);
       if(!KEY)throw new AppErr('Сервер не настроен (нет ключа API).',500);
       access(String(b.uid).slice(0,64),b.tok);
-      return send(res,200,await solve(b));
+      return send(res,200,{job:newJob(st=>solve(b,st))});
     }
     if(url.pathname==='/'||url.pathname==='/index.html'){res.setHeader('content-type','text/html;charset=utf-8');res.setHeader('cache-control','no-cache');return res.end(fs.readFileSync(path.join(__dirname,'index.html')))}
     res.statusCode=404;res.end('404');
