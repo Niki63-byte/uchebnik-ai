@@ -1,0 +1,41 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Решебник по учебнику</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{--bg:#f6f7fb;--c:#fff;--t:#1d2433;--a:#4f46e5;--b:#dde1ec}
+@media(prefers-color-scheme:dark){:root{--bg:#12141c;--c:#1c2030;--t:#e8eaf2;--b:#323852}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--t);padding:16px;max-width:720px;margin:auto}
+h1{font-size:22px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.book{background:var(--c);border:2px solid var(--b);border-radius:12px;padding:12px;font-size:14px;cursor:pointer}
+.book.on{border-color:var(--a);background:color-mix(in srgb,var(--a) 12%,var(--c))}
+button,.btn{background:var(--a);color:#fff;border:0;border-radius:10px;padding:12px 16px;font-size:16px;cursor:pointer;display:inline-block}
+.btn.s{background:var(--c);color:var(--t);border:1px solid var(--b)}button:disabled{opacity:.5}
+#prev{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}#prev img{height:90px;border-radius:8px}
+input[type=text]{width:100%;padding:10px;border-radius:8px;border:1px solid var(--b);background:var(--c);color:var(--t);margin-top:8px}
+#out{background:var(--c);border-radius:12px;padding:14px;margin-top:14px;white-space:pre-wrap;line-height:1.55;overflow-x:auto;display:none}
+.err{color:#d33}</style></head><body>
+<h1>📚 Решебник по учебнику</h1>
+<p>1. Выберите учебник</p><div class="grid" id="books"></div>
+<p>2. Сфотографируйте задание</p>
+<label class="btn">📷 Сделать фото<input type="file" accept="image/*" capture="environment" id="cam" hidden></label>
+<label class="btn s">🖼 Из галереи<input type="file" accept="image/*" multiple id="gal" hidden></label>
+<div id="prev"></div>
+<input type="text" id="code" placeholder="Код доступа (после пробного периода)">
+<p><button id="go" disabled>Решить</button></p>
+<div id="st"></div><div id="out"></div>
+<script>
+let book=null,imgs=[];const $=id=>document.getElementById(id);
+const uid=localStorage.uid||(localStorage.uid=crypto.randomUUID());$('code').value=localStorage.code||'';
+fetch('/api/books').then(r=>r.json()).then(b=>{for(const k in b){const d=document.createElement('div');d.className='book';d.textContent=b[k];d.onclick=()=>{book=k;localStorage.book=k;[...$('books').children].forEach(x=>x.classList.toggle('on',x===d));upd()};$('books').append(d);if(localStorage.book===k)d.click()}});
+function shrink(f){return new Promise(r=>{const i=new Image();i.onload=()=>{const s=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.85))};i.src=URL.createObjectURL(f)})}
+async function add(files){for(const f of files){const u=await shrink(f);imgs.push({mime:'image/jpeg',data:u.split(',')[1]});const im=new Image();im.src=u;$('prev').append(im)}upd()}
+$('cam').onchange=e=>add(e.target.files);$('gal').onchange=e=>add(e.target.files);
+function upd(){$('go').disabled=!(book&&imgs.length)}
+$('go').onclick=async()=>{localStorage.code=$('code').value;$('go').disabled=true;$('st').textContent='⏳ Читаю фото и ищу правила в учебнике…';$('out').style.display='none';
+try{const r=await fetch('/api/solve',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({uid,book,images:imgs,code:$('code').value})});const d=await r.json();if(!r.ok)throw new Error(d.error);
+$('st').textContent='';$('out').style.display='block';$('out').textContent='Задание:\n'+d.tasks+'\n\n'+d.answer;
+renderMathInElement($('out'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}
+catch(e){$('st').innerHTML='<span class="err">'+e.message+'</span>'}upd()};
+</script></body></html>
