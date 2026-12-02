@@ -10,8 +10,10 @@ button{border-color:#d4ff3a;color:#000;background:#d4ff3a;margin-top:20px;text-t
 <label>Срок тарифа</label><select id="d"><option value="1">1 день</option><option value="3">3 дня</option><option value="5" selected>5 дней</option><option value="7">7 дней</option><option value="14">14 дней</option><option value="30">30 дней</option><option value="90">90 дней</option><option value="0">Навсегда</option></select>
 <label>Сколько ключей</label><input type="number" id="n" value="1" min="1" max="50">
 <button id="g">Создать</button><div id="m"></div><div id="o"></div><button id="all" style="display:none;background:none;color:#ececec;border-color:#2b2b33">Копировать все</button>
+<button id="dg" style="background:none;color:#ececec;border-color:#2b2b33">Проверить ИИ</button><pre id="dgo" style="white-space:pre-wrap;word-break:break-all;font:12px ui-monospace,monospace;color:#b4b4be"></pre>
 <script>
 const $=s=>document.querySelector(s);let ks=[];
 $('#g').onclick=async()=>{$('#m').textContent='';try{const r=await fetch('/api/admin/gen',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pw:$('#pw').value,days:+$('#d').value,count:+$('#n').value})});const d=await r.json();if(!r.ok)throw d;ks=d.keys;$('#o').innerHTML='';ks.forEach(k=>{const e=document.createElement('div');e.className='k';e.innerHTML='<span>'+k+'</span><button>Копировать</button>';e.querySelector('button').onclick=()=>navigator.clipboard.writeText(k);$('#o').append(e)});$('#all').style.display='block'}catch(e){$('#m').textContent=e.error||'Ошибка'}};
 $('#all').onclick=()=>navigator.clipboard.writeText(ks.join('\n'));
+$('#dg').onclick=async()=>{$('#dgo').textContent='Проверяю… (до минуты)';try{const r=await fetch('/api/admin/diag',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pw:$('#pw').value})});$('#dgo').textContent=JSON.stringify(await r.json(),null,1)}catch(e){$('#dgo').textContent='Ошибка: '+e.message}};
 </script></body></html>

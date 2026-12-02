@@ -6,6 +6,7 @@
 <style>
 :root{--bg:#09090b;--fg:#ececec;--mut:#7b7b86;--line:#2b2b33;--acc:#d4ff3a;--bad:#ff4d4d;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box;border-radius:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font:300 16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;padding:max(14px,env(safe-area-inset-top)) 16px 60px;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;-webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%)}
 main{max-width:700px;margin:auto}
@@ -47,7 +48,7 @@ input::placeholder{color:#55555f}input:focus{outline:0;border-color:var(--acc)}
 .st{display:flex;gap:12px;align-items:center;margin:26px 0;color:var(--acc);font:400 12px var(--mono);letter-spacing:.1em;text-transform:uppercase}
 .sp{width:14px;height:14px;border:1px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:rt .8s linear infinite}@keyframes rt{to{transform:rotate(360deg)}}
 .err{border:1px solid var(--bad);color:#ffb3b3;padding:14px;margin-top:20px;display:flex;gap:12px}
-.err .ic{color:var(--bad);animation:cr 1.2s steps(1) infinite;font-family:var(--mono)}
+.err .ic{color:var(--bad);font-family:var(--mono)}.dbg{display:block;margin-top:8px;font:400 11px var(--mono);color:#a56a6a;word-break:break-all}
 .err button{margin-top:10px;border:1px solid var(--bad);background:none;color:#fff;font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:9px 14px}
 .out{border:1px solid var(--line);border-left:1px solid var(--acc);padding:18px;margin-top:22px;overflow-x:auto;animation:in .35s}@keyframes in{from{opacity:0;transform:translateY(8px)}}
 .out .top{display:flex;justify-content:space-between;align-items:center;font:400 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
@@ -60,6 +61,18 @@ input::placeholder{color:#55555f}input:focus{outline:0;border-color:var(--acc)}
 .step{display:flex;gap:14px;border-top:1px solid var(--line);padding:12px 0}.step:first-of-type{border:0}.step b{font:400 12px var(--mono);color:var(--acc);padding-top:3px}
 .warn{border-color:#5b4d1a;background:#14110a}.warn h3{color:#ffd34d}
 footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:#55555f;font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:center}
+.tk{border-top:1px solid var(--line);padding:16px 0}.tk:first-child{border:0;padding-top:0}
+.tk .n{font:500 12px var(--mono);color:var(--acc);letter-spacing:.12em;text-transform:uppercase}
+.tk .lb{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:12px 0 2px}
+.tk .ln{margin:2px 0;overflow-x:auto}.tk .ans{margin-top:14px;padding:10px 12px;border:1px solid var(--acc);color:var(--acc)}
+.title{font:400 13px var(--mono);letter-spacing:.06em;margin-bottom:14px}
+.pb{display:flex;gap:8px}.dl{display:block;margin:0 0 12px;padding:12px;border:1px solid var(--acc);color:var(--acc);font:400 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:center;text-decoration:none}
+.pw{background:#fff;color:#111;font:15px/1.55 Georgia,"Times New Roman",serif;padding:28px;width:780px}
+.pw .title{font:700 19px Georgia,serif;text-align:center;color:#000;letter-spacing:0;margin-bottom:16px}
+.pw .tk{border-top:1px solid #ddd;padding:12px 0;break-inside:avoid;page-break-inside:avoid}.pw .tk:first-child{border:0}
+.pw .n{font:700 15px Georgia,serif;color:#000;letter-spacing:0;text-transform:none}
+.pw .lb{font:700 14px Georgia,serif;color:#000;text-transform:none;letter-spacing:0;margin:8px 0 2px}
+.pw .ln{color:#111}.pw .ans{border:1.5px solid #000;color:#000;padding:6px 10px;margin-top:10px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body><main>
 <header><h1 class="logo">УЧЕБНИК<b>/AI</b><i>_</i></h1>
@@ -74,8 +87,8 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:#
 <div id="prev"></div>
 <button class="btn go" id="go" disabled>Решить →</button>
 <div class="st" id="st" hidden><div class="sp"></div><span id="stt"></span></div>
-<div class="err" id="err" hidden><span class="ic">[!]</span><div><span id="errt"></span><br><button id="retry">Повторить</button></div></div>
-<div class="out" id="out" hidden><div class="top"><span>Решение</span><button id="copy">Копировать</button></div><details><summary>Распознанное задание</summary><div id="tk"></div></details><div class="res" id="ans"></div></div>
+<div class="err" id="err" hidden><span class="ic">[!]</span><div><span id="errt"></span><span class="dbg" id="dbg"></span><button id="retry">Повторить</button></div></div>
+<div class="out" id="out" hidden><div class="top"><span>Решение</span><div class="pb"><button id="pdf">Скачать PDF</button><button id="copy">Копировать</button></div></div><a class="dl" id="dl" hidden download="reshenie.pdf">Открыть / сохранить PDF</a><details><summary>Распознанное задание</summary><div id="tk"></div></details><div class="res" id="ans"></div></div>
 <h2 id="accH"><span>03</span>Доступ</h2>
 <div class="acc"><span id="accS">…</span><span id="accL"></span></div>
 <div class="row"><input id="key" placeholder="КЛЮЧ ДОСТУПА" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" id="act">Активировать</button></div>
@@ -113,7 +126,7 @@ async function add(fs){for(const f of fs)imgs.push(await shrink(f));prev();upd()
 function prev(){$('#prev').innerHTML='';imgs.forEach((u,i)=>{const d=document.createElement('div');d.className='th';d.innerHTML=`<img src="${u}"><button>×</button>`;d.querySelector('button').onclick=()=>{imgs.splice(i,1);prev();upd()};$('#prev').append(d)})}
 for(const id of['#cam','#gal'])$(id).onchange=e=>{add(e.target.files);e.target.value=''};
 const upd=()=>$('#go').disabled=busy||!(book&&imgs.length);
-const showErr=m=>{$('#errt').textContent=m;$('#err').hidden=false};
+const showErr=(m,d)=>{$('#errt').textContent=m;$('#dbg').textContent=d?('Детали: '+d):'';$('#err').hidden=false};
 const md=t=>String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/^#{1,4}\s*(.+)\n?/gm,'<h4>$1</h4>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 async function solve(){
  if(busy)return;busy=true;upd();$('#err').hidden=true;$('#out').hidden=true;
@@ -129,14 +142,39 @@ async function solve(){
    try{const q=await fetch('/api/job?id='+d.job,{signal:ac.signal});const j=await q.json();fails=0;
     if(j.stage)$('#stt').textContent=j.stage;
     if(j.st==='ok'){res=j;break}
-    if(j.st==='err'||j.st==='none'){const e=new Error(j.st==='err'?j.error:OVER);e.srv=j.code||503;throw e}}
+    if(j.st==='err'||j.st==='none'){const e=new Error(j.st==='err'?j.error:OVER);e.srv=j.code||503;e.dbg=j.dbg;throw e}}
    catch(e){if(e.srv||e.name==='AbortError')throw e;if(++fails>6)throw e}}
-  d=res;$('#tk').textContent=d.tasks||'';$('#ans').innerHTML=md(d.answer);$('#out').hidden=false;
-  window.renderMathInElement&&renderMathInElement($('#ans'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+  d=res;$('#tk').textContent=d.tasks||'';cur=d.answer;$('#dl').hidden=true;draw(d.answer,$('#ans'));$('#out').hidden=false;
   $('#out').scrollIntoView({behavior:'smooth'})}
- catch(e){showErr(e.srv?e.message:OVER);if(e.srv===402||e.srv===401){session();$('#accH').scrollIntoView({behavior:'smooth'})}}
+ catch(e){showErr(e.srv?e.message:OVER,e.dbg);if(e.srv===402||e.srv===401){session();$('#accH').scrollIntoView({behavior:'smooth'})}}
  finally{clearTimeout(to);clearInterval(timer);busy=false;$('#st').hidden=true;$('#prev').classList.remove('scan');upd()}
 }
+
+let cur='';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const DL=[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}];
+const fin=b=>{try{window.renderMathInElement&&renderMathInElement(b,{delimiters:DL,throwOnError:false})}catch{}};
+function parse(t){const o={title:'',tasks:[]};t=String(t||'').replace(/\r/g,'').replace(/\*\*/g,'');
+ const m=t.match(/^\s*ТЕМА:\s*(.+)$/m);if(m)o.title=m[1].trim();
+ t.split(/^###\s*/m).slice(1).forEach(b=>{const L=b.split('\n'),x={n:L.shift().trim(),given:[],find:'',sol:[],ans:''};let sec='';
+  const add=s=>{if(sec==='ДАНО')x.given.push(s);else if(sec==='НАЙТИ')x.find+=(x.find?' ':'')+s;else if(sec==='РЕШЕНИЕ')x.sol.push(s);else if(sec==='ОТВЕТ')x.ans+=(x.ans?' ':'')+s;else x.sol.push(s)};
+  for(const raw of L){const l=raw.trim();if(!l)continue;const h=l.match(/^(ДАНО|НАЙТИ|РЕШЕНИЕ|ОТВЕТ)\s*:\s*(.*)$/i);if(h){sec=h[1].toUpperCase();if(h[2])add(h[2]);continue}add(l)}
+  o.tasks.push(x)});return o}
+function draw(t,box){const o=parse(t);box.innerHTML='';
+ if(!o.tasks.length){const d=document.createElement('div');d.style.whiteSpace='pre-wrap';d.textContent=String(t||'');box.append(d);fin(box);return o}
+ if(o.title){const d=document.createElement('div');d.className='title';d.textContent=o.title;box.append(d)}
+ const row=(l,a)=>a.length?'<div class="lb">'+l+'</div>'+a.map(s=>'<div class="ln">'+esc(s)+'</div>').join(''):'';
+ for(const x of o.tasks){const d=document.createElement('div');d.className='tk';
+  d.innerHTML='<div class="n">Задание '+esc(x.n)+'</div>'+row('Дано:',x.given)+(x.find?'<div class="lb">Найти:</div><div class="ln">'+esc(x.find)+'</div>':'')+row('Решение:',x.sol)+(x.ans?'<div class="ans"><b>Ответ:</b> '+esc(x.ans)+'</div>':'');box.append(d)}
+ fin(box);return o}
+const loadPdf=()=>window.html2pdf?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';s.onload=ok;s.onerror=()=>no(new Error('pdf'));document.head.append(s)});
+$('#pdf').onclick=async()=>{const b=$('#pdf');if(!cur)return;b.disabled=true;b.textContent='Создаю PDF…';
+ try{await loadPdf();const w=document.createElement('div');w.className='pw';draw(cur,w);
+  const blob=await html2pdf().set({margin:[10,8,10,8],image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#fff',windowWidth:820},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css'],avoid:'.tk'}}).from(w).outputPdf('blob');
+  const url=URL.createObjectURL(blob);$('#dl').href=url;$('#dl').hidden=false;$('#dl').scrollIntoView({block:'center'});
+  try{const f=new File([blob],'reshenie.pdf',{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]})}catch{}}
+ catch(e){showErr('Не удалось создать PDF. Попробуйте ещё раз.',e.message)}
+ b.disabled=false;b.textContent='Скачать PDF'};
 $('#go').onclick=solve;$('#retry').onclick=solve;
 $('#copy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($('#ans').innerText);$('#copy').textContent='Готово ✓';setTimeout(()=>$('#copy').textContent='Копировать',1500)};
 </script></body></html>
