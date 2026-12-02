@@ -1,180 +1,259 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#09090b">
-<title>УЧЕБНИК/AI</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>УЧЕБНИК/AI — ответы и решения по фото</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <style>
-:root{--bg:#09090b;--fg:#ececec;--mut:#7b7b86;--line:#2b2b33;--acc:#d4ff3a;--bad:#ff4d4d;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-*{box-sizing:border-box;border-radius:0;-webkit-tap-highlight-color:transparent}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--fg);font:300 16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;padding:max(14px,env(safe-area-inset-top)) 16px 60px;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;-webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%)}
-main{max-width:700px;margin:auto}
-header{padding:26px 0 18px;border-bottom:1px solid var(--line)}
-.logo{font-size:44px;font-weight:200;letter-spacing:.02em;margin:0;line-height:1}
-.logo b{color:var(--acc);font-weight:300}.logo i{font-style:normal;color:var(--acc);animation:cr 1s steps(1) infinite}
-@keyframes cr{50%{opacity:0}}
-.sub{color:var(--mut);margin:10px 0 0;font:400 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;display:flex;gap:10px;align-items:center}
-.dot{width:6px;height:6px;background:var(--acc);animation:cr 1.6s steps(1) infinite}
-.tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:6px;position:sticky;top:0;background:var(--bg);z-index:5}
-.tabs button{flex:1;border:0;background:none;color:var(--mut);font:400 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:15px 0;cursor:pointer;border-bottom:1px solid transparent;margin-bottom:-1px}
-.tabs button.on{color:var(--acc);border-bottom-color:var(--acc)}
-.tab[hidden]{display:none}
-h2{font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:30px 0 12px;display:flex;gap:12px;align-items:center}
-h2 span{color:var(--acc)}h2::after{content:"";flex:1;height:1px;background:var(--line)}
-.books{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
-.bk{position:relative;background:var(--bg);border:0;padding:16px 14px;text-align:left;color:var(--fg);font:inherit;cursor:pointer;min-height:92px;transition:background .15s}
-.bk small{font:400 10px var(--mono);color:var(--mut);letter-spacing:.1em;display:block}
-.bk b{display:block;font-weight:400;font-size:17px;margin:6px 0 2px}.bk em{font-style:normal;font-size:12px;color:var(--mut)}
-.bk.on{background:#13160a;color:var(--acc)}.bk.on::before{content:"";position:absolute;left:0;top:0;width:10px;height:10px;border-top:1px solid var(--acc);border-left:1px solid var(--acc)}
-.bk.on::after{content:"";position:absolute;right:0;bottom:0;width:10px;height:10px;border-bottom:1px solid var(--acc);border-right:1px solid var(--acc)}
-.bk.on small,.bk.on em{color:var(--acc)}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--acc);background:none;color:var(--acc);font:400 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:14px 18px;cursor:pointer}
-.btn:active{background:var(--acc);color:#000}.btn.s{border-color:var(--line);color:var(--fg)}
-#prev{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
-.th{position:relative;border:1px solid var(--line);overflow:hidden}.th img{display:block;height:104px}
-.th button{position:absolute;top:0;right:0;width:24px;height:24px;border:0;background:#000d;color:#fff;font-size:14px;line-height:1}
-.scan .th::after{content:"";position:absolute;left:0;right:0;height:1px;background:var(--acc);box-shadow:0 0 8px var(--acc);animation:sc 1.5s linear infinite}
-@keyframes sc{from{top:0}to{top:100%}}
-.go{width:100%;margin-top:26px;justify-content:center;background:var(--acc);color:#000;font-weight:600;font-size:13px;padding:18px;border-color:var(--acc)}
-.go:active{background:#fff;border-color:#fff}
-.go:disabled{background:none;color:var(--mut);border-color:var(--line)}
-input{width:100%;background:none;border:1px solid var(--line);color:var(--fg);font:400 14px var(--mono);letter-spacing:.06em;padding:14px;text-transform:uppercase}
-input::placeholder{color:#55555f}input:focus{outline:0;border-color:var(--acc)}
-.row{display:flex;gap:0}.row input{border-right:0}.row .btn{white-space:nowrap}
-.acc{font:400 12px var(--mono);letter-spacing:.06em;color:var(--mut);margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.acc b{color:var(--acc);font-weight:400}.acc b.x{color:var(--bad)}
-.km{font:400 12px var(--mono);margin-top:8px;min-height:16px}.km.ok{color:var(--acc)}.km.no{color:var(--bad)}
-.st{display:flex;gap:12px;align-items:center;margin:26px 0;color:var(--acc);font:400 12px var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.sp{width:14px;height:14px;border:1px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:rt .8s linear infinite}@keyframes rt{to{transform:rotate(360deg)}}
-.err{border:1px solid var(--bad);color:#ffb3b3;padding:14px;margin-top:20px;display:flex;gap:12px}
-.err .ic{color:var(--bad);font-family:var(--mono)}.dbg{display:block;margin-top:8px;font:400 11px var(--mono);color:#a56a6a;word-break:break-all}
-.err button{margin-top:10px;border:1px solid var(--bad);background:none;color:#fff;font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:9px 14px}
-.out{border:1px solid var(--line);border-left:1px solid var(--acc);padding:18px;margin-top:22px;overflow-x:auto;animation:in .35s}@keyframes in{from{opacity:0;transform:translateY(8px)}}
-.out .top{display:flex;justify-content:space-between;align-items:center;font:400 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
-.out .top button{border:1px solid var(--line);background:none;color:var(--fg);font:400 11px var(--mono);padding:7px 10px;letter-spacing:.08em}
-.out details{color:var(--mut);font-size:14px;margin-bottom:12px;white-space:pre-wrap}.out summary{cursor:pointer;font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.res{white-space:pre-wrap;line-height:1.7}.res h4{margin:16px 0 4px;font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
-.card{border:1px solid var(--line);padding:18px;margin-top:12px}
-.card h3{margin:0 0 8px;font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
-.card p,.card li{color:#b4b4be;font-size:15px;margin:4px 0}.card ul{margin:6px 0;padding-left:18px}
-.step{display:flex;gap:14px;border-top:1px solid var(--line);padding:12px 0}.step:first-of-type{border:0}.step b{font:400 12px var(--mono);color:var(--acc);padding-top:3px}
-.warn{border-color:#5b4d1a;background:#14110a}.warn h3{color:#ffd34d}
-footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:#55555f;font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:center}
-.tk{border-top:1px solid var(--line);padding:16px 0}.tk:first-child{border:0;padding-top:0}
-.tk .n{font:500 12px var(--mono);color:var(--acc);letter-spacing:.12em;text-transform:uppercase}
-.tk .lb{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:12px 0 2px}
-.tk .ln{margin:2px 0;overflow-x:auto}.tk .ans{margin-top:14px;padding:10px 12px;border:1px solid var(--acc);color:var(--acc)}
-.title{font:400 13px var(--mono);letter-spacing:.06em;margin-bottom:14px}
-.pb{display:flex;gap:8px}.dl{display:block;margin:0 0 12px;padding:12px;border:1px solid var(--acc);color:var(--acc);font:400 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:center;text-decoration:none}
-.pw{background:#fff;color:#111;font:15px/1.55 Georgia,"Times New Roman",serif;padding:28px;width:780px}
-.pw .title{font:700 19px Georgia,serif;text-align:center;color:#000;letter-spacing:0;margin-bottom:16px}
-.pw .tk{border-top:1px solid #ddd;padding:12px 0;break-inside:avoid;page-break-inside:avoid}.pw .tk:first-child{border:0}
-.pw .n{font:700 15px Georgia,serif;color:#000;letter-spacing:0;text-transform:none}
-.pw .lb{font:700 14px Georgia,serif;color:#000;text-transform:none;letter-spacing:0;margin:8px 0 2px}
-.pw .ln{color:#111}.pw .ans{border:1.5px solid #000;color:#000;padding:6px 10px;margin-top:10px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style></head><body><main>
-<header><h1 class="logo">УЧЕБНИК<b>/AI</b><i>_</i></h1>
-<p class="sub"><span class="dot"></span>сфоткал — получил решение по учебнику</p></header>
-<nav class="tabs"><button class="on" data-t="solve">Решебник</button><button data-t="about">О проекте</button></nav>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0b0f14;--s:#141a22;--s2:#1b232d;--line:#26313d;--tx:#eef4fa;--mu:#8496a8;--dim:#5a6b7c;--ac:#ff6b35;--tg:#2aabee;--ok:#17b26a;--er:#f04438;--gold:#f5c518}
+html,body{height:100%}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif;
+background-image:radial-gradient(700px 400px at 10% -10%,rgba(42,171,238,.12),transparent 60%),radial-gradient(600px 400px at 100% 0,rgba(255,107,53,.1),transparent 55%)}
+.wrap{max-width:640px;margin:0 auto;padding:16px 14px 40px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--tg),var(--ac));display:grid;place-items:center;font-size:20px;box-shadow:0 6px 18px rgba(42,171,238,.3)}
+h1{font-size:18px;font-weight:800;letter-spacing:-.3px}
+.sub{font-size:11.5px;color:var(--mu)}
+.badge{margin-left:auto;font:700 11px ui-monospace,monospace;padding:6px 10px;border-radius:9px;background:var(--s);border:1px solid var(--line);color:var(--mu);white-space:nowrap}
+.badge.ok{color:var(--ok);border-color:rgba(23,178,106,.35);background:rgba(23,178,106,.1)}
+.badge.er{color:var(--er);border-color:rgba(240,68,56,.35);background:rgba(240,68,56,.1)}
+.card{background:var(--s);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:11px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px}
+select,input{width:100%;background:var(--s2);border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--tx);font:15px inherit;outline:none;transition:.2s}
+select:focus,input:focus{border-color:var(--tg);box-shadow:0 0 0 3px rgba(42,171,238,.12)}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--mu);cursor:pointer;transition:.2s}
+.drop:hover,.drop.over{border-color:var(--tg);background:rgba(42,171,238,.06);color:var(--tx)}
+.drop b{display:block;color:var(--tx);font-size:14px;margin-bottom:4px}
+.drop span{font-size:11.5px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.th{position:relative;width:76px;height:76px;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:var(--s2)}
+.th img{width:100%;height:100%;object-fit:cover}
+.th button{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:7px;border:0;background:rgba(0,0,0,.7);color:#fff;font-size:13px;cursor:pointer;line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:14px;border-radius:13px;border:1px solid var(--line);background:var(--s2);color:var(--tx);font:800 15px inherit;cursor:pointer;transition:.2s}
+.btn:hover{border-color:var(--dim)}
+.btn:active{transform:scale(.98)}
+.btn.p{background:linear-gradient(135deg,var(--ac),#ff8f5e);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(255,107,53,.3)}
+.btn.t{background:linear-gradient(135deg,var(--tg),#1e96d1);border-color:transparent;color:#fff}
+.btn:disabled{opacity:.45;pointer-events:none}
+.row{display:flex;gap:8px}
+.stage{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--mu);margin-bottom:10px;min-height:20px}
+.spin{width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--ac);border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.timer{margin-left:auto;font:700 11px ui-monospace,monospace;color:var(--dim)}
+.out{background:var(--s);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:14.5px;line-height:1.75;overflow-x:auto;white-space:normal;word-break:break-word}
+.out .lbl{display:inline-block;font:800 11px ui-monospace,monospace;color:var(--ac);letter-spacing:.8px;margin-right:6px}
+.out .num{display:block;font:800 17px ui-monospace,monospace;color:var(--tg);margin:14px 0 4px}
+.out .chk{color:var(--gold)}
+.out code{background:var(--s2);padding:1px 5px;border-radius:5px;font-size:13px}
+.msg{padding:12px 14px;border-radius:12px;font-size:13px;margin-bottom:12px;border:1px solid}
+.msg.er{color:var(--er);border-color:rgba(240,68,56,.35);background:rgba(240,68,56,.09)}
+.msg.ok{color:var(--ok);border-color:rgba(23,178,106,.35);background:rgba(23,178,106,.09)}
+.hide{display:none!important}
+.hint{font-size:11.5px;color:var(--dim);margin-top:8px;line-height:1.5}
+.katex{font-size:1.05em}
+footer{font-size:11px;color:var(--dim);text-align:center;margin-top:18px;line-height:1.6}
+a{color:var(--tg)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">📘</div>
+    <div><h1>УЧЕБНИК/AI</h1><div class="sub">ответы по фото · 11 класс, Беларусь</div></div>
+    <div class="badge" id="badge">…</div>
+  </header>
 
-<section class="tab" id="solve">
-<h2><span>01</span>Учебник</h2><div class="books" id="books"></div>
-<h2><span>02</span>Задание</h2>
-<div class="btns"><label class="btn">+ Камера<input type="file" accept="image/*" capture="environment" id="cam" hidden></label>
-<label class="btn s">+ Галерея<input type="file" accept="image/*" multiple id="gal" hidden></label></div>
-<div id="prev"></div>
-<button class="btn go" id="go" disabled>Решить →</button>
-<div class="st" id="st" hidden><div class="sp"></div><span id="stt"></span></div>
-<div class="err" id="err" hidden><span class="ic">[!]</span><div><span id="errt"></span><span class="dbg" id="dbg"></span><button id="retry">Повторить</button></div></div>
-<div class="out" id="out" hidden><div class="top"><span>Решение</span><div class="pb"><button id="pdf">Скачать PDF</button><button id="copy">Копировать</button></div></div><a class="dl" id="dl" hidden download="reshenie.pdf">Открыть / сохранить PDF</a><details><summary>Распознанное задание</summary><div id="tk"></div></details><div class="res" id="ans"></div></div>
-<h2 id="accH"><span>03</span>Доступ</h2>
-<div class="acc"><span id="accS">…</span><span id="accL"></span></div>
-<div class="row"><input id="key" placeholder="КЛЮЧ ДОСТУПА" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" id="act">Активировать</button></div>
-<div class="km" id="km"></div>
-</section>
+  <div id="msg"></div>
 
-<section class="tab" id="about" hidden>
-<div class="card"><h3>Что это</h3><p>Помощник по домашним, самостоятельным и контрольным заданиям за 11 класс. Фото задания превращается в подробное решение с формулами и правилами из выбранного учебника.</p></div>
-<div class="card"><h3>Как работает</h3>
-<div class="step"><b>01</b><p>Выбери учебник: алгебра, геометрия, физика, химия, русский или белорусский язык.</p></div>
-<div class="step"><b>02</b><p>Сфотографируй задание или загрузи снимок. Можно несколько фото.</p></div>
-<div class="step"><b>03</b><p>ИИ читает текст, находит правила в учебнике и решает по шагам.</p></div></div>
-<div class="card"><h3>Учебники</h3><ul><li>Алгебра — Арефьева</li><li>Геометрия — Латотин</li><li>Физика — Жилко</li><li>Химия — Мічко</li><li>Русский язык — Долбик</li><li>Белорусский язык — Валочка</li></ul></div>
-<div class="card"><h3>Доступ</h3><p>Новым пользователям — пробный период. Дальше нужен ключ доступа: он открывает тариф на 3, 5, 30 дней или навсегда. Ключ выдаёт администратор.</p></div>
-<div class="card"><h3>Для точного ответа</h3><ul><li>Фотографируй ближе: текст на весь кадр</li><li>Хороший свет, без бликов и теней</li><li>3–5 заданий на одно фото</li><li>Не закрывай страницу, пока идёт решение</li></ul></div>
-<div class="card warn"><h3>Важно</h3><p>ИИ может ошибаться. Проверяй ответы и разбирай решение — так ты поймёшь тему.</p></div>
-</section>
-<footer>УЧЕБНИК/AI</footer></main>
+  <div class="card">
+    <label>Учебник</label>
+    <select id="book"></select>
+  </div>
+
+  <div class="card">
+    <label>Фото заданий · до 4 шт.</label>
+    <div class="drop" id="drop"><b>Нажмите или перетащите фото</b><span>jpg / png / heic-конвертированный · сжимаются на устройстве</span></div>
+    <input type="file" id="file" accept="image/*" multiple class="hide">
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+
+  <button class="btn p" id="go">Получить ответы</button>
+  <div class="hint">Сначала приходят только ответы — это один запрос. Полное решение — кнопкой ниже, оно считается отдельно.</div>
+
+  <div id="result" class="hide" style="margin-top:16px">
+    <div class="stage" id="stage"></div>
+    <div class="out" id="out"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn t hide" id="full">Показать решение</button>
+      <button class="btn hide" id="copy">Копировать</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <label>Ключ доступа</label>
+    <div class="row">
+      <input id="key" placeholder="30D-XXXXXXXX-XXXXXXXXXX" autocomplete="off" spellcheck="false">
+      <button class="btn" id="activate" style="width:auto;padding:12px 18px">Ввести</button>
+    </div>
+    <div class="hint">Пробный период ограничен по времени. Ключ продлевает доступ и суммируется с текущим сроком.</div>
+  </div>
+
+  <footer>Сигналы и решения информационные. Проверяй вычисления сам.<br><a href="/admin">панель администратора</a></footer>
+</div>
+
 <script>
-const $=s=>document.querySelector(s),OVER='Сервер перегружен. Повторите попытку позже.',H={'content-type':'application/json'};
-const tg=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user;
-const uid=tg?'tg'+tg.id:(localStorage.uid||(localStorage.uid=(crypto.randomUUID?crypto.randomUUID():Date.now()+''+Math.random())));
-let book=localStorage.book||null,imgs=[],busy=false,timer;
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.tab').forEach(t=>t.hidden=t.id!==b.dataset.t);scrollTo({top:0})});
-fetch('/api/books').then(r=>r.json()).then(b=>{let n=0;for(const k in b){const d=document.createElement('button');d.className='bk';const[a,...r]=b[k].split(' 11 ');d.innerHTML=`<small>0${++n}</small><b>${a}</b><em>11 ${r.join(' 11 ')}</em>`;d.dataset.k=k;d.onclick=()=>{book=k;localStorage.book=k;pick();upd()};$('#books').append(d)}pick();upd()}).catch(()=>showErr(OVER));
-const pick=()=>document.querySelectorAll('.bk').forEach(x=>x.classList.toggle('on',x.dataset.k===book));
-function fmt(ms){if(ms>=864e5*365*50)return'навсегда';if(ms>=864e5*2)return Math.ceil(ms/864e5)+' дн.';return Math.max(1,Math.ceil(ms/36e5))+' ч.'}
-function showAcc(d){const left=d.exp-Date.now(),on=left>0;$('#accS').innerHTML=(d.kind==='trial'?'Пробный период':'Тариф')+': '+(on?'<b>активен</b>':'<b class="x">истёк</b>');$('#accL').innerHTML=on?'осталось <b>'+fmt(left)+'</b>':''}
-async function session(){try{const r=await fetch('/api/session',{method:'POST',headers:H,body:JSON.stringify({uid,tok:localStorage.tok||''})});const d=await r.json();if(d.tok){localStorage.tok=d.tok;showAcc(d)}}catch{}}session();
-$('#act').onclick=async()=>{const k=$('#key').value.trim();if(!k)return;$('#km').className='km';$('#km').textContent='…';
- try{const r=await fetch('/api/redeem',{method:'POST',headers:H,body:JSON.stringify({uid,tok:localStorage.tok||'',key:k})});const d=await r.json();if(!r.ok)throw d;localStorage.tok=d.tok;showAcc(d);$('#key').value='';$('#km').className='km ok';$('#km').textContent=d.msg||'Ключ активирован'}
- catch(e){$('#km').className='km no';$('#km').textContent=e.error||OVER}};
-function shrink(f){return new Promise(r=>{const i=new Image();i.onload=()=>{const s=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.85))};i.src=URL.createObjectURL(f)})}
-async function add(fs){for(const f of fs)imgs.push(await shrink(f));prev();upd()}
-function prev(){$('#prev').innerHTML='';imgs.forEach((u,i)=>{const d=document.createElement('div');d.className='th';d.innerHTML=`<img src="${u}"><button>×</button>`;d.querySelector('button').onclick=()=>{imgs.splice(i,1);prev();upd()};$('#prev').append(d)})}
-for(const id of['#cam','#gal'])$(id).onchange=e=>{add(e.target.files);e.target.value=''};
-const upd=()=>$('#go').disabled=busy||!(book&&imgs.length);
-const showErr=(m,d)=>{$('#errt').textContent=m;$('#dbg').textContent=d?('Детали: '+d):'';$('#err').hidden=false};
-const md=t=>String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/^#{1,4}\s*(.+)\n?/gm,'<h4>$1</h4>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
-async function solve(){
- if(busy)return;busy=true;upd();$('#err').hidden=true;$('#out').hidden=true;
- const S=['Читаю фото','Ищу правила в учебнике','Решаю по шагам','Проверяю ответ'];let i=0;
- $('#st').hidden=false;$('#stt').textContent=S[0];$('#prev').classList.add('scan');
- const ac=new AbortController(),to=setTimeout(()=>ac.abort(),300000);
- try{if(!localStorage.tok)await session();
-  const r=await fetch('/api/solve',{method:'POST',headers:H,signal:ac.signal,body:JSON.stringify({uid,tok:localStorage.tok||'',book,images:imgs.map(u=>({data:u.split(',')[1]}))})});
-  let d;try{d=await r.json()}catch{throw new Error(OVER)}
-  if(!r.ok){const e=new Error(d.error||OVER);e.srv=r.status;throw e}
-  let fails=0,res;
-  while(true){await new Promise(r=>setTimeout(r,2000));
-   try{const q=await fetch('/api/job?id='+d.job,{signal:ac.signal});const j=await q.json();fails=0;
-    if(j.stage)$('#stt').textContent=j.stage;
-    if(j.st==='ok'){res=j;break}
-    if(j.st==='err'||j.st==='none'){const e=new Error(j.st==='err'?j.error:OVER);e.srv=j.code||503;e.dbg=j.dbg;throw e}}
-   catch(e){if(e.srv||e.name==='AbortError')throw e;if(++fails>6)throw e}}
-  d=res;$('#tk').textContent=d.tasks||'';cur=d.answer;$('#dl').hidden=true;draw(d.answer,$('#ans'));$('#out').hidden=false;
-  $('#out').scrollIntoView({behavior:'smooth'})}
- catch(e){showErr(e.srv?e.message:OVER,e.dbg);if(e.srv===402||e.srv===401){session();$('#accH').scrollIntoView({behavior:'smooth'})}}
- finally{clearTimeout(to);clearInterval(timer);busy=false;$('#st').hidden=true;$('#prev').classList.remove('scan');upd()}
+const $=s=>document.querySelector(s);
+const LS={get(k,d){try{const v=localStorage.getItem('uh_'+k);return v===null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('uh_'+k,JSON.stringify(v))}catch{}}};
+let uid=LS.get('uid','');
+if(!uid){uid=Math.random().toString(36).slice(2)+Date.now().toString(36);LS.set('uid',uid)}
+let tok=LS.get('tok',''),files=[],busy=false,lastAnswer='',lastFast='',t0=0,timer=null;
+
+function say(text,kind){$('#msg').innerHTML=text?`<div class="msg ${kind||'er'}">${text}</div>`:''}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+async function api(path,body){
+  const r=await fetch(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||j.error)throw new Error(j.error||'HTTP '+r.status);
+  return j;
+}
+function badge(kind,exp){
+  const b=$('#badge'),left=exp-Date.now();
+  if(left<=0){b.className='badge er';b.textContent=kind==='trial'?'триал истёк':'доступ истёк';return}
+  const d=Math.floor(left/864e5),h=Math.floor(left%864e5/36e5);
+  b.className='badge ok';
+  b.textContent=(kind==='paid'?'доступ':'триал')+' · '+(d>0?d+' дн':h+' ч');
+}
+async function session(){
+  try{const j=await api('/api/session',{uid,tok});tok=j.tok;LS.set('tok',tok);badge(j.kind,j.exp)}
+  catch(e){$('#badge').className='badge er';$('#badge').textContent='нет связи'}
 }
 
-let cur='';
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const DL=[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}];
-const fin=b=>{try{window.renderMathInElement&&renderMathInElement(b,{delimiters:DL,throwOnError:false})}catch{}};
-function parse(t){const o={title:'',tasks:[]};t=String(t||'').replace(/\r/g,'').replace(/\*\*/g,'');
- const m=t.match(/^\s*ТЕМА:\s*(.+)$/m);if(m)o.title=m[1].trim();
- t.split(/^###\s*/m).slice(1).forEach(b=>{const L=b.split('\n'),x={n:L.shift().trim(),given:[],find:'',sol:[],ans:''};let sec='';
-  const add=s=>{if(sec==='ДАНО')x.given.push(s);else if(sec==='НАЙТИ')x.find+=(x.find?' ':'')+s;else if(sec==='РЕШЕНИЕ')x.sol.push(s);else if(sec==='ОТВЕТ')x.ans+=(x.ans?' ':'')+s;else x.sol.push(s)};
-  for(const raw of L){const l=raw.trim();if(!l)continue;const h=l.match(/^(ДАНО|НАЙТИ|РЕШЕНИЕ|ОТВЕТ)\s*:\s*(.*)$/i);if(h){sec=h[1].toUpperCase();if(h[2])add(h[2]);continue}add(l)}
-  o.tasks.push(x)});return o}
-function draw(t,box){const o=parse(t);box.innerHTML='';
- if(!o.tasks.length){const d=document.createElement('div');d.style.whiteSpace='pre-wrap';d.textContent=String(t||'');box.append(d);fin(box);return o}
- if(o.title){const d=document.createElement('div');d.className='title';d.textContent=o.title;box.append(d)}
- const row=(l,a)=>a.length?'<div class="lb">'+l+'</div>'+a.map(s=>'<div class="ln">'+esc(s)+'</div>').join(''):'';
- for(const x of o.tasks){const d=document.createElement('div');d.className='tk';
-  d.innerHTML='<div class="n">Задание '+esc(x.n)+'</div>'+row('Дано:',x.given)+(x.find?'<div class="lb">Найти:</div><div class="ln">'+esc(x.find)+'</div>':'')+row('Решение:',x.sol)+(x.ans?'<div class="ans"><b>Ответ:</b> '+esc(x.ans)+'</div>':'');box.append(d)}
- fin(box);return o}
-const loadPdf=()=>window.html2pdf?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';s.onload=ok;s.onerror=()=>no(new Error('pdf'));document.head.append(s)});
-$('#pdf').onclick=async()=>{const b=$('#pdf');if(!cur)return;b.disabled=true;b.textContent='Создаю PDF…';
- try{await loadPdf();const w=document.createElement('div');w.className='pw';draw(cur,w);
-  const blob=await html2pdf().set({margin:[10,8,10,8],image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#fff',windowWidth:820},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css'],avoid:'.tk'}}).from(w).outputPdf('blob');
-  const url=URL.createObjectURL(blob);$('#dl').href=url;$('#dl').hidden=false;$('#dl').scrollIntoView({block:'center'});
-  try{const f=new File([blob],'reshenie.pdf',{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]})}catch{}}
- catch(e){showErr('Не удалось создать PDF. Попробуйте ещё раз.',e.message)}
- b.disabled=false;b.textContent='Скачать PDF'};
-$('#go').onclick=solve;$('#retry').onclick=solve;
-$('#copy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($('#ans').innerText);$('#copy').textContent='Готово ✓';setTimeout(()=>$('#copy').textContent='Копировать',1500)};
-</script></body></html>
+async function shrink(src,long=1600,q=.85){
+  let bmp;
+  if(typeof src==='string'){const im=new Image();im.src=src;await im.decode();bmp=im}
+  else bmp=await createImageBitmap(src,{imageOrientation:'from-image'});
+  const w=bmp.width||bmp.naturalWidth,h=bmp.height||bmp.naturalHeight;
+  const s=Math.min(1,long/Math.max(w,h));
+  const c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',q));
+  const buf=new Uint8Array(await blob.arrayBuffer());
+  let bin='';for(let i=0;i<buf.length;i+=8192)bin+=String.fromCharCode.apply(null,buf.subarray(i,i+8192));
+  if(bmp.close)bmp.close();
+  return {data:btoa(bin),url:URL.createObjectURL(blob)};
+}
+function drawThumbs(){
+  $('#thumbs').innerHTML=files.map((f,i)=>`<div class="th"><img src="${f.url}" alt=""><button data-rm="${i}">×</button></div>`).join('');
+  $('#thumbs').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{URL.revokeObjectURL(files[+b.dataset.rm].url);files.splice(+b.dataset.rm,1);drawThumbs()});
+}
+async function addFiles(list){
+  say('');
+  for(const f of list){
+    if(files.length>=4){say('Максимум 4 фото.');break}
+    if(!/^image\//.test(f.type)&&!/\.(jpe?g|png|webp)$/i.test(f.name))continue;
+    try{files.push(await shrink(f))}catch{say('Не удалось прочитать '+esc(f.name)+'. Пересохраните фото в JPEG.')}
+  }
+  drawThumbs();
+}
+
+function render(txt){
+  const lines=String(txt||'').split('\n');
+  return lines.map(line=>{
+    if(/^\d{1,3}$/.test(line.trim()))return `<span class="num">${esc(line.trim())}</span>`;
+    const m=/^(ТЕМА|ДАНО|НАЙТИ|РЕШЕНИЕ|ОТВЕТ|ПРОВЕРКА):\s?(.*)$/.exec(line);
+    const head=m?`<span class="lbl${m[1]==='ПРОВЕРКА'?' chk':''}">${m[1]}</span>`:'';
+    const body=m?m[2]:line;
+    const parts=body.split(/(\$[^$]*\$)/g).map(p=>{
+      if(p.length>2&&p[0]==='$'&&p[p.length-1]==='$'){
+        if(window.katex){try{return katex.renderToString(p.slice(1,-1),{throwOnError:false})}catch{}}
+        return '<code>'+esc(p.slice(1,-1))+'</code>';
+      }
+      return esc(p);
+    }).join('');
+    return head+parts;
+  }).join('<br>');
+}
+function paint(txt){lastAnswer=txt;$('#out').innerHTML=render(txt)}
+function startTimer(){
+  t0=Date.now();clearInterval(timer);
+  timer=setInterval(()=>{const e=$('#stage .timer');if(e)e.textContent=((Date.now()-t0)/1000).toFixed(1)+' с'},100);
+}
+function stopTimer(){clearInterval(timer);timer=null}
+function stage(text,spin){
+  $('#stage').innerHTML=(spin?'<div class="spin"></div>':'')+`<span>${esc(text)}</span><span class="timer"></span>`;
+}
+
+async function ask(mode){
+  if(busy)return;
+  if(!files.length)return say('Добавьте хотя бы одно фото.');
+  if(!$('#book').value)return say('Выберите учебник.');
+  busy=true;say('');
+  $('#go').disabled=true;$('#full').disabled=true;
+  $('#result').classList.remove('hide');
+  $('#copy').classList.add('hide');
+  paint('');stage('Отправляю',true);startTimer();
+  try{
+    const payload={uid,tok,book:$('#book').value,mode,images:files.map(f=>({data:f.data}))};
+    if(mode==='full'&&lastFast)payload.fast_answer=lastFast;
+    const r=await api('/api/solve',payload);
+    if(r.cached){stage('Из кэша',false)}
+    for(;;){
+      const j=await (await fetch('/api/job?id='+r.job)).json();
+      if(j.st==='run'){stage(j.stage||'Работаю',true);if(j.part)paint(j.part);await new Promise(s=>setTimeout(s,350));continue}
+      if(j.st==='ok'){
+        stopTimer();
+        paint(j.answer||'');
+        stage(j.cached?'Готово · кэш':'Готово',false);
+        $('#copy').classList.remove('hidden');$('#copy').classList.remove('hide');
+        if(mode==='fast'){lastFast=j.answer||'';$('#full').classList.remove('hide')}
+        else{$('#full').classList.add('hide')}
+        break;
+      }
+      if(j.st==='none')throw new Error('Задача потеряна. Повторите.');
+      throw new Error(j.error||'Ошибка');
+    }
+  }catch(e){
+    stopTimer();stage('Ошибка',false);say(esc(e.message));
+    if(/ключ|доступ|триал/i.test(e.message))$('#key').focus();
+  }finally{
+    busy=false;$('#go').disabled=false;$('#full').disabled=false;
+    session();
+  }
+}
+
+(async function init(){
+  try{
+    const books=await (await fetch('/api/books')).json();
+    $('#book').innerHTML=Object.entries(books).map(([id,t])=>`<option value="${id}">${esc(t)}</option>`).join('');
+    const saved=LS.get('book','');if(saved&&books[saved])$('#book').value=saved;
+  }catch{$('#book').innerHTML='<option value="">не удалось загрузить</option>'}
+  $('#book').onchange=e=>LS.set('book',e.target.value);
+  await session();
+
+  const drop=$('#drop'),file=$('#file');
+  drop.onclick=()=>file.click();
+  drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
+  drop.ondragleave=()=>drop.classList.remove('over');
+  drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');addFiles([...e.dataTransfer.files])};
+  file.onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
+
+  $('#go').onclick=()=>ask('fast');
+  $('#full').onclick=()=>ask('full');
+  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(lastAnswer);say('Скопировано.','ok');setTimeout(()=>say(''),1500)}catch{say('Не удалось скопировать.')}};
+  $('#activate').onclick=async()=>{
+    const key=$('#key').value.trim();if(!key)return say('Введите ключ.');
+    $('#activate').disabled=true;
+    try{const j=await api('/api/redeem',{uid,tok,key});tok=j.tok;LS.set('tok',tok);badge(j.kind,j.exp);say(esc(j.msg||'Ключ активирован.'),'ok');$('#key').value=''}
+    catch(e){say(esc(e.message))}
+    finally{$('#activate').disabled=false}
+  };
+  $('#key').addEventListener('keydown',e=>{if(e.key==='Enter')$('#activate').click()});
+})();
+</script>
+</body>
+</html>
